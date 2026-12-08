@@ -1,0 +1,72 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (AU, VST3, universal)
+            os: macos-latest
+            cmake_args: -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          - name: Windows (VST3)
+            os: windows-latest
+            cmake_args: ""
+          - name: Linux (tests)
+            os: ubuntu-latest
+            cmake_args: ""
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      # actions/checkout cannot fetch SHA-256 repositories yet, so check out by hand.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch --depth 1 origin "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
+          git log -1 --format='%H %s'
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libx11-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libfreetype-dev libfontconfig1-dev
+
+      - name: Configure
+        shell: bash
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Validate AU
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "build/LowHellR7_artefacts/Release/AU/R-7.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aufx Lr07 Lowh
+
+      - name: Upload plugins
+        if: runner.os != 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: R-7-${{ runner.os }}
+          path: |
+            build/LowHellR7_artefacts/Release/VST3
+            build/LowHellR7_artefacts/Release/AU
+          if-no-files-found: ignore

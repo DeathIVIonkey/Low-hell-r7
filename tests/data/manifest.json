@@ -1,0 +1,84 @@
+{
+ "ac": [
+  {
+   "file": "ac_0.csv",
+   "level": 0.1,
+   "tone": 0.5,
+   "r7": 10000.0,
+   "rail": 16.0
+  },
+  {
+   "file": "ac_1.csv",
+   "level": 0.5,
+   "tone": 0.5,
+   "r7": 10000.0,
+   "rail": 16.0
+  },
+  {
+   "file": "ac_2.csv",
+   "level": 1,
+   "tone": 0,
+   "r7": 10000.0,
+   "rail": 16.0
+  },
+  {
+   "file": "ac_3.csv",
+   "level": 1,
+   "tone": 0.5,
+   "r7": 10000.0,
+   "rail": 16.0
+  },
+  {
+   "file": "ac_4.csv",
+   "level": 1,
+   "tone": 1,
+   "r7": 10000.0,
+   "rail": 16.0
+  },
+  {
+   "file": "ac_5.csv",
+   "level": 0.75,
+   "tone": 0.25,
+   "r7": 4700.0,
+   "rail": 16.0
+  }
+ ],
+ "tran": [
+  {
+   "file": "tran_0.csv",
+   "r7": 10000.0,
+   "amp": 1.0,
+   "freq": 100,
+   "level": 1.0,
+   "tone": 0.0,
+   "vrail": 16.0
+  },
+  {
+   "file": "tran_1.csv",
+   "r7": 10000.0,
+   "amp": 4.0,
+   "freq": 1000,
+   "level": 1.0,
+   "tone": 0.5,
+   "vrail": 16.0
+  },
+  {
+   "file": "tran_2.csv",
+   "r7": 10000.0,
+   "amp": 0.6,
+   "freq": 3000,
+   "level": 1.0,
+   "tone": 1.0,
+   "vrail": 16.0
+  },
+  {
+   "file": "tran_3.csv",
+   "r7": 10000.0,
+   "amp": 2.0,
+   "freq": 1000,
+   "level": 1.0,
+   "tone": 0.5,
+   "vrail": 12.0
+  }
+ ]
+}
