@@ -1,0 +1,38 @@
+* Low Hell R-7 - transcription of EAE 30V fx10 audio path
+.include tl072.lib
+VP va 0 DC 16.0
+VN vna 0 DC -16.0
+VIN in 0 DC 0 AC 1
+R1  in 0 1Meg
+C1  in n1 10n
+R2  n1 inp 10k
+R3  inp 0 3.9Meg
+XU1A inp inm va vna o1 TL072
+R5  inm o1 330k
+C2  inm n2 22n
+R6  n2 o1 100k
+C3  inm o1 120p
+R7  inm n3 10000.0
+* LEVEL pot (combined gain + level)
+RLL n3 wl 1.0
+RLU x  wl 500000.0
+C7  wl 0 10u
+R9  o1 x 47k
+XU1B x tm va vna o2 TL072
+C13 tm o2 120p
+R11 tm o2 18k
+* TONE pot
+RTL tm t3 50000.0
+RTR tm y  50000.0
+R10 t3 t4 3.3k
+C14 t4 0 22n
+C9  o2 y 100n
+R13 y  t5 3.3k
+C16 t5 0 10u
+R12 o2 n6 1k
+C18 n6 out 1u
+R14 out 0 100k
+RLOAD out 0 1000000.0
+.options reltol=1e-4
+.ac dec 60 10 40k
+.end
